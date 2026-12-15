@@ -11,17 +11,20 @@ const app = express();
 
 app.use(express.json());
 
-const clientUrl = process.env.CLIENT_URL
+const clientUrl = process.env.CLIENT_URL;
 
-app.use(cors({
+const allowedOrigins = [
+  clientUrl,
+  "https://rendering-product-frontend.vercel.app",
+  "http://localhost:5173",
+  "http://localhost:5174",
+].filter(Boolean);
 
-  origin: [
-    clientUrl , 
-    'http://localhost:5173', 
-    'http://localhost:5174'
-  ]
-
-}))
+app.use(
+  cors({
+    origin: allowedOrigins,
+  })
+);
 
 // Routes
 app.use('/api', productRoutes);
